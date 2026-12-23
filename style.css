@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    font-family: Arial, sans-serif;
+    color: #24213D;
+    background: #fff;
+}
+
+.sidebar {
+    flex: 0 0 220px;
+    min-height: 100vh;
+    padding: 24px 14px;
+    background: #24213D;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px 18px;
+}
+
+.logo-icon, .circle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+}
+
+.logo-icon {
+    background: #6755D9;
+}
+
+.logo h2, .last h3, .last p {
+    margin: 0;
+}
+
+.sidebar > h5 {
+    margin: 8px 6px;
+    color: #aaa6bd;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.icon {
+    display: block;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.icon:hover, .last:hover {
+    background: #6755D9;
+}
+
+.last {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.circle {
+    background: white;
+    color: #24213D;
+    border-radius: 50%;
+}
+
+.last h3 {
+    font-size: 16px;
+}
+
+.last p {
+    font-size: 12px;
+    color: #ccc8dd;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px clamp(20px, 4vw, 56px);
+}
+
+#main {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+#inner {
+    margin: 5px 0 24px;
+    color: #49435F;
+}
+
+.box {
+    background: #6755D9;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.box-text h2, .box-text h5 {
+    margin: 0;
+    color: white;
+}
+
+.box-text h5 {
+    margin-top: 6px;
+    font-weight: normal;
+}
+
+.box img {
+    width: clamp(65px, 16vw, 150px);
+    height: auto;
+}
+
+.dashboard-main > h3 {
+    margin: 26px 0 14px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.content > div {
+    min-width: 0;
+    padding: 16px;
+    border: 2px solid;
+    border-radius: 8px;
+}
+
+.content #one {
+    --accent: #6755D9;
+    border-color: #C9BEFF;
+    background: #EDE9FF;
+}
+
+.content #two {
+    --accent: #159F88;
+    border-color: #A5E4D5;
+    background: #E0F7F1;
+}
+
+.content #three {
+    --accent: #D28A39;
+    border-color: #F2D29B;
+    background: #FFF2DC;
+}
+
+.content span {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.content h4 {
+    margin: 10px 0 4px;
+}
+
+.content p {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+#prog, #prog1, #prog2 {
+    height: 7px;
+    border-radius: 5px;
+    background: var(--accent);
+}
+
+#prog { width: 75%; }
+#prog1 { width: 50%; }
+#prog2 { width: 85%; }
+
+.end {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.box1, .box2 {
+    padding: 18px;
+    border: 1px solid #E3DFF2;
+    border-radius: 10px;
+    background: #F2F1FA;
+}
+
+.box1 h3, .box2 h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+.u, .v {
+    margin: 0;
+    padding-left: 22px;
+    color: #49435F;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        flex-basis: 175px;
+    }
+
+    .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        min-height: auto;
+        flex-basis: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px;
+        gap: 4px;
+    }
+
+    .logo {
+        width: 100%;
+        padding: 0 4px 6px;
+    }
+
+    .sidebar > h5, .last {
+        display: none;
+    }
+
+    .icon {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .dashboard-main {
+        padding: 20px 16px;
+    }
+
+    .content, .end {
+        grid-template-columns: 1fr;
+    }
+}
